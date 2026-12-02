@@ -5,11 +5,11 @@ const bcrypt=require('bcrypt');
 const session=require('express-session');
 const path = require('path');
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname,'public')));
 app.use(session({
     secret:'your-secret-key',
     resave:false,
@@ -106,7 +106,7 @@ function isAdmin(req,res,next){
     }
 }
 app.get('/admin',isAdmin,(req,res)=>{
-    res.sendFile(path.json(__dirname,'public','admin.html'));
+    res.sendFile(path.join(__dirname,'public','admin.html'));
 });
 
 app.post('/admin/add-times',isAdmin,(req,res)=>{
