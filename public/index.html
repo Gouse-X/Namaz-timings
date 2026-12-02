@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>NAMAZ TIMINGS-SELECT CITY</title>
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            html{
+                scroll-behavior: smooth;
+            }
+            nav{
+                position: sticky;
+                top: 1%;
+                width: 98%;
+                left: 1%;
+                right: 1%;
+                backdrop-filter: blur(13px);
+                box-shadow: 2px 3px 5px rgba(46,46,46, 0.95);
+                border: 2px solid rgb(255, 255, 255);
+                padding: 6px 10px;
+                border-radius: 50px;
+                z-index: 999;
+            }
+            nav ul{
+                width:100%;
+                list-style: none;
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+            }
+            nav li{
+                height:35px;
+            }
+            nav a{
+                height: 100%;
+                padding: 0px 25px;
+                border-radius: 50px;
+                text-decoration: none;
+                display:flex;
+                align-items: center;
+                color: #000000;
+            }
+            nav a:hover{
+                background-color: rgb(255, 255, 255);
+                cursor: pointer;
+            }
+            nav li:first-child{
+                margin-right: auto;
+            }
+            nav li:first-child a{
+                font-size:1.5rem;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+            @media(max-width:300px){
+                nav li:first-child a{
+                    font-size: 0.9rem;
+                }
+                nav a{
+                    padding: 0px 15px;
+                }
+            }
+            .sidebar{
+                position: fixed;
+                top:0;
+                right: 0;
+                height: 100vh;
+                width: 250px;
+                z-index:9999;
+                background-color: rgba(76,143,199,0.925);
+                box-shadow: -10px 0px 10px rgba(0, 0, 0, 0.1);
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                border: 2px solid white;
+            }
+            .sidebar{
+                width: 100%;
+            }
+            .sidebar a{
+                width: 100%;
+            }
+            .menu-button{
+                display:none;
+            }
+            @media(max-width:850px){
+                .sidebar{
+                    width: 40%;
+                    backdrop-filter: blur(8px);
+                }
+                .hideOnMobile{
+                    display: none;
+                }
+                .menu-button{
+                    display: block;
+                }
+            }
+            body{
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                min-height: 100vh;
+                padding:5px 0px 0px 0px;
+                background-color: #7599bf;
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                flex-direction: column;
+                justify-content: center;
+                text-align: justify;
+                text-shadow: 1px 2px 3px#5e5e5e;
+            }
+            main{
+                flex: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 100vh;
+                background-image:url(1.jpg);
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-attachment: fixed;
+            }
+            .container{
+                max-width: 95%;
+                width: 100%;
+                margin: 0 auto;
+                padding: 20px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+                align-items: start;
+                flex: 1;
+            }
+            .card{
+                backdrop-filter: blur(8px);
+                border-radius: 20px;
+                padding: 20px 15px;
+                text-align: center;
+                border: 2px solid rgb(253, 253, 253);
+                box-shadow:2px 3px 5px #000000;
+            }
+            h1{
+                color: #000000;
+                margin-bottom: 10px;
+                font-size: 2.5em;
+                text-shadow: 1px 2px 3px #626262;
+                text-align: center;
+            }
+            .greeting{
+                color: #000000;
+                font-size: 1.2em;
+                font-weight: 400;
+                margin-bottom: 20px;
+                text-shadow: 1px 2px 3px #626262;
+            }
+            .box{
+                text-align: center;
+                align-content: center;
+            }
+            .loading{
+                color:#ffffff;
+                font-size: 2em;
+                text-shadow: 1px 2px 3px #626262;
+                margin-bottom: 20px;
+            }
+            .city-selector{
+                margin: 20px 0;
+            }
+            select{
+                width: 80%;
+                padding: 12px 12px 12px 12px;
+                font-size: 16px;
+                border:2px solid #000000;
+                border-radius: 12px;
+                background: white;
+                cursor: pointer;
+            }
+            .message-box{
+                background: #f8f9fa;
+                padding: 20px;
+                border-radius: 10px;
+                margin-top: 20px;
+                color: #666;
+            }
+            button{
+                color: #000000;
+                border:2px solid #000000;
+                border-radius: 25px;
+                font-size: larger;
+                padding: 10px 30px;
+                align-items: center;
+                align-content: center;
+                margin: 20px;
+                cursor: pointer;
+                background: #ffffff;
+                transition: all 0.3s ease;
+            }
+            button:hover{
+                color: #ffffff;
+                background-color: #000000;
+                border-color: #ffffff;
+                transform: scale(1.05);
+            }
+            @media(max-width:700px){
+                .container{
+                    grid-template-columns: 1fr;
+                    gap: 20px;
+                    max-width: 95%;
+                }
+                .h1{
+                    font-size: 250%;
+                }
+                .greeting{
+                    font-size: 150%;
+                }
+                .loading{
+                    font-size: 1.2em;
+                }
+            }
+            .contact-section{
+                width: 100%;
+                background: linear-gradient(135deg,rgba(0, 0, 0, 0.95),rgba(193,214,240,0.9));
+                backdrop-filter: blur(8px);
+                align-items: center;
+            }
+            #contactform {
+                padding: 20px;
+                max-width: 100%;
+                background: #d4e4f7;
+            }
+            .rows {
+                display: flex;
+                gap: 30px;
+                max-width: 100%;
+                margin: 0 auto;
+            }
+
+            .columns {
+                flex: 1;
+                align-content: center;
+                padding: 25px;
+                font-size: x-large;
+                color: #2c3e50;
+            }
+            .columns:first-child{
+                flex:1;
+            }
+            .columns:last-child{
+                flex: 1;
+            }
+            @media (max-width:700px){
+                .rows{
+                    flex-direction: column;
+                    gap: 30px;
+                }
+                .columns{
+                    width: 100%;
+                }
+            }
+            .columns h2 {
+                margin-bottom: 15px;
+                color: #2c3e50;
+            }
+
+            .columns p {
+                margin-bottom: 10px;
+                color: #4a5568;
+            }
+
+            .columns a {
+                color: #3182ce; /* Bright blue for links */
+                text-decoration: none;
+            }
+
+            .columns a:hover {
+                text-decoration: underline;
+                color: #2c5282; /* Darker blue on hover */
+            }
+
+            .columns i {
+                color: #4a5568;
+            }
+
+            .form {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .form input,
+            .form textarea {
+                padding: 10px;
+                border: 2px solid rgba(201, 219, 241, 0.8); /* #C9DBF1 border */
+                border-radius: 25px;
+                font-size: 15px;
+                background-color: white;
+                color: #2c3e50;
+            }
+
+            .form textarea {
+                resize: vertical;
+                min-height: 80px;
+            }
+
+            .button {
+                padding: 12px 30px;
+                background: #3182ce; /* Bright blue */
+                color: white;
+                border: none;
+                border-radius: 25px;
+                font-size: 20px;
+                cursor: pointer;
+                max-width: max-content;
+                transition: background 0.3s ease;
+            }
+
+            .button:hover {
+                background: #2c5282; /* Darker blue */
+            }
+
+            @media (max-width: 700px) {
+                .rows {
+                    flex-direction: column;
+                    gap: 30px;
+                }
+                
+                #contactform {
+                    padding: 40px 15px;
+                }
+                
+                .columns {
+                    padding: 20px;
+                }
+            }
+            footer{
+                margin-top: auto;
+                width: 100%;
+            }
+            .footer{
+                background-color: #c1d6f0; /* Medium light blue */
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                flex-wrap: wrap;
+                padding: 20px;
+                color: #2c3e50;
+            }
+            .columnz{
+                flex: 1;
+                padding: 20px;
+                box-sizing: border-box;
+            }
+            .columnz p{
+                padding: 2px;
+            }
+            .columnz a i{
+                font-size:30px;
+                padding:5px;
+            }
+            .columnz a i:hover {
+                color: #3182ce;
+                transform: scale(1.1);
+                transition: all 0.3s ease;
+            }
+            .margin-bottom{
+                background-color: #2c3e50; /* Dark blue-gray */
+                color: #f8fafc;
+                padding: 10px;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <ul class="sidebar" id="sidebar">
+                <li onclick="hideSidebar()"><a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></a></li>
+                <li onclick="window.location.href='about.html'"><a>About</a></li>
+                <li onclick="window.location.href='#contactform'"><a>Contact</a></li>
+                <li onclick="window.location.href='app.html'"><a>Apps</a></li>
+                <li onclick="window.location.href='login.html'"><a>Login</a></li>
+                <li onclick="window.location.href='ummah.html'"><a>UMMAH</a></li>
+            </ul>
+            <ul>
+                <li><a>NAMAZ-TIMING</a></li>
+                <li class="hideOnMobile" onclick="window.location.href='index.html'"><a>Home</a></li>
+                <li class="hideOnMobile" onclick="window.location.href='about.html'"><a>About</a></li>
+                <li class="hideOnMobile"><a href="#contactform">Contact</a></li>
+                <li class="hideOnMobile" onclick="window.location.href='app.html'"><a>Apps</a></li>
+                <li class="hideOnMobile" onclick="window.location.href='login.html'"><a>Login</a></li>
+                <li class="hideOnMobile" onclick="window.location.href='ummah.html'"><a>UMMAH</a></li>
+                <li class="menu-button" onclick="showSidebar()"><a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg></a></li>
+            </ul>
+        </nav>
+        <main>
+            <div class="container">
+                <div class="card">
+                    <h1>🌙 NAMAZ TIMINGS</h1>
+                    <div class="greeting">
+                        Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh! For brothers,sisters and my dear future wife seeking an easy way to identify and stay connected with their daily prayers.The namaz time app is provides accurate prayer timings of Fajr,Dhuhr,Asr,Maghrib and isha.<br>If there is any incorrect timing or update app contact me
+                    </div>
+                </div>
+                <div class="box">
+                    <div class="loading">Please select a city to see prayer times</div>
+                    <div class="city-selector">
+                        <select id="citySelect">
+                            <option value="">Select a city...</option>
+                        </select>
+                        <button id="button" onclick="gotoTimings()">View ➡ </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <section class="contact-section">
+            <div id="contactform">
+                <div class="rows">
+                    <div class="columns">
+                        <h2>Contact</h2>
+                        <h2>LET'S CONNECT</h2>
+                        <p>Say hello at <a href="https://mail.google.com/baiggouse59@gmail.com" target="_blank college" style="color: rgb(22, 69, 124);text-decoration-color: #2c3e50;">baiggouse59@gmail.com</a> </p>
+                        <p>For more info,here's my <a href="file.pdf" style="color: rgb(22, 69, 124);text-decoration-color: #2c3e50;">resume</a></p>
+                        <a href="https://www.linkedin.com/in/my profile name"><i class="fa fa-linkedin" style="font-size:30px;padding: 10px;"></i></a>
+                        <a href="https://www.github.com/in/my profile name"><i class="fa fa-github" style="font-size:30px;padding: 10px;"></i></a>
+                        <a href="https://www.instagram.com/coder_chotu"><i class="fa fa-instagram" style="font-size:30px;padding: 10px;"></i></a>                
+                    </div>
+                    <div class="columns">
+                        <form class="form" id="contactForm" action="https://formsubmit.co/gousebaig03@gmail.com" method="POST"> 
+                            <input type="hidden" name="_subject" value="New Message from Namaz Timings User">
+                            <label for="fname">Name</label>
+                            <input type="text" id="fname" name="name" placeholder="Your Name" required>
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="Your@gmail.com" required>
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Type message..." style="height: 150px" required></textarea>
+                            <button type="submit" class="button">Send Mail</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer>
+            <div class="footer">
+                <div class="columnz">
+                    <h3>Contact Us</h3><br>
+                    <p>Email : baiggouse59@gmail.com</p>
+                    <p>Phone : +917671072747</p>
+                    <p>Address : Bapatla District</p>
+                </div>
+                <div class="columnz">
+                    <h4>Follow Us</h4>
+                    <br>                        
+                    <ul>
+                        <li><a href="https://www.instagram.com/coder_chotu"><i class="fa fa-instagram" ></i></a></li>
+                        <li><a href="#"><i class="fa fa-linkedin" ></i></a></li>
+                        <li><a href="#"><i class="fa fa-telegram" ></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="margin-bottom">
+                <p><center>&copy;GouseBaig.All Rights Reserved</center></p>
+            </div>
+        </footer>
+        <script> 
+            function showSidebar(){
+                const sidebar = document.querySelector('.sidebar')
+                sidebar.style.display = 'flex'
+            }
+            function hideSidebar(){
+                const sidebar = document.querySelector('.sidebar')
+                sidebar.style.display = 'none'
+            }
+            let selectedcity='';
+
+            async function loadCities(){
+                try{
+                    const response=await fetch('/api/cities');
+                    const data=await response.json();
+                    if(data.success && data.cities.length>0){
+                        const select=document.getElementById('citySelect');
+                        data.cities.forEach(city=>{
+                            const option=document.createElement('option');
+                            option.value=city;
+                            option.textContent=city.toUpperCase();
+                            select.appendChild(option);
+                        });
+                    }
+                }catch(error){
+                    console.error('Error loading cities:',error);
+                }
+            }
+            document.getElementById('citySelect').addEventListener('change',function(z){
+                selectedcity=z.target.value;
+
+            });
+            function gotoTimings(){
+                if(selectedcity){
+                    window.location.href=`timings.html?city=${encodeURIComponent(selectedcity)}`;
+                }else{
+                    alert('Please select a city first');
+                }
+            }
+            loadCities();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "guntur": {
+    "2026-05-08": {
+      "tahajud": "04:00-04:30",
+      "sheri": "23:32",
+      "fajr": "03:24",
+      "tulu": "23:04",
+      "ishraq": "12:34",
+      "chast": "23:24",
+      "dhuhr": "23:04",
+      "asr": "23:04",
+      "iftar": "04:24",
+      "maghrib": "13:23",
+      "isha": "04:34"
+    }
+  },
+  "vijyawada": {
+    "2026-04-17": {
+      "tahajud": "12:00 Am to 04:50 Am",
+      "sheri": "04:00 Am",
+      "fajr": "05:00 Am",
+      "tulu": "07:00 Am",
+      "ishraq": "07:30 Am",
+      "chast": "09:30 Am",
+      "dhuhr": "12:30 pm",
+      "asr": "04:00 pm",
+      "iftar": "06:40 pm",
+      "maghrib": "06:45 pm",
+      "isha": "08:15 pm"
+    }
+  }
+}

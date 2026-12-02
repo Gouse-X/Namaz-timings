@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>About</title>
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            html{
+                scroll-behavior: smooth;
+            }
+            body{
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                padding: 40px;
+                min-height: 100vh;
+                background-color: #a5c3df;
+                
+            }
+            section{
+                background: rgba(255,255,255,0.9);
+                border-radius: 20px;
+                padding: 25px;
+                margin-bottom: 30px;
+                box-shadow: 10px 10px 30px rgba(0,0,0,0.2);
+            }
+            h1{
+                color: #1e3c72;
+                margin-bottom: 10px;
+            }
+            h2{
+                color: #2a5298;
+                margin-bottom: 20px;
+            }
+            h3{
+                color: #2a5298;
+                margin-bottom: 20px;
+            }
+            p{
+                color: #333;
+                line-height: 1.6;
+                margin-bottom: 15px;
+            }
+            .contact-link{
+                display: inline-block;
+                color: #3182ce;
+                text-decoration: none;
+                font-weight: bold;
+                transition: scale(1.05);
+            }
+            .email-link{
+                color: #3182ce;
+                text-decoration: none;
+            }
+            .email-link:hover{
+                text-decoration: underline;
+                font-weight: bold;
+            }
+            button{
+                color: #ffffff;
+                border-radius: 15px;
+                padding: 8px;
+                text-align: center;
+                background-color: #1e3c72;
+                margin: 20px;
+            }
+            button:hover{
+                color: #333;
+                background-color:#667eea;
+            }
+        </style>
+    </head>
+    <body>
+        <div><button class="back-btn" onclick="goBack()">← Back to homepage</button></div>
+        <section id="about">
+            <div><h1>About</h1><br><h3>NAMAZ-TIMING APP</h3></div>
+            <div>
+                <p>The Namaz Timings App is a comprehensive prayer time application designed to help Muslims stay connecteed with their daily prayers.It provides accurate prayer timings for Fajar,Dhur,Asr,Maghrib and Isha,along with additional timings like Tahajud, Ishraq, and Chast.</p><br>
+                <p>Our app helps users to never miss prayers by providing precise timings based on their selected city</p>
+            </div>
+        </section>
+        <section id="myself">
+            <div><h2>About me</h2></div>
+            <div>
+                <p>Assalam Alaikum! I'm Gouse Baig, a passionate web developer dedicated to creating helpful islamic applications for the community.</p>
+                <p>I developed this namaz Timing App to help my fellow Muslims easily access accurate prayer times.</p>
+                <p>If you have any suggestions, feedback,or find any incorrect timings, please feel free to <a href="mailto:gousebaig03@gmail.com" class="contact-link">contact me</a></p>
+                <p>JazakAllaa Khair for using this app. May Allah swy accept our prayers and grant us all Jannah</p>
+                <a href=""></a><button>MY PORTFOLIO</button></a>
+            </div>
+        </section>
+        <div class="margin-bottom">
+            <p><center>&copy;GouseBaig.All Rights Reserved</center></p>
+        </div>
+        <script>
+            let selectedcity='';
+            function goBack(){
+                window.location.href='index.html';
+            }
+        </script>
+    </body>
+</html>

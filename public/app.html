@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <title>my Apps</title>
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            html{
+                scroll-behavior: smooth;
+            }
+            nav{
+                position: sticky;
+                top: 1%;
+                width: 98%;
+                left: 1%;
+                right: 1%;
+                backdrop-filter: blur(13px);
+                box-shadow: 2px 3px 5px rgba(46,46,46, 0.95);
+                border: 2px solid rgb(255, 255, 255);
+                padding: 6px 10px;
+                border-radius: 50px;
+                z-index: 999;
+            }
+            nav ul{
+                width:100%;
+                list-style: none;
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+            }
+            nav li{
+                height:35px;
+            }
+            nav a{
+                height: 100%;
+                padding: 0px 25px;
+                border-radius: 50px;
+                text-decoration: none;
+                display:flex;
+                align-items: center;
+                color: #000000;
+            }
+            nav a:hover{
+                background-color: rgb(255, 255, 255);
+                cursor: pointer;
+            }
+            nav li:first-child{
+                margin-right: auto;
+            }
+            nav li:first-child a{
+                font-size:1.5rem;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+            @media(max-width:300px){
+                nav li:first-child a{
+                    font-size: 0.9rem;
+                }
+                nav a{
+                    padding: 0px 15px;
+                }
+            }
+            .sidebar{
+                position: fixed;
+                top:0;
+                right: 0;
+                height: 100vh;
+                width: 250px;
+                z-index:9999;
+                background-color: rgba(76,143,199,0.925);
+                box-shadow: -10px 0px 10px rgba(0, 0, 0, 0.1);
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                border: 2px solid white;
+            }
+            .sidebar a{
+                width: 100%;
+            }
+            .menu-button{
+                display:none;
+            }
+            @media(max-width:850px){
+                .sidebar{
+                    width: 40%;
+                    backdrop-filter: blur(8px);
+                }
+                .hideOnMobile{
+                    display: none;
+                }
+                .menu-button{
+                    display: block;
+                }
+            }
+            body{
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                min-height: 100vh;
+                padding:5px 0px 0px 0px;
+                background-color: #7599bf;
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                flex-direction: column;
+                justify-content: center;
+                text-align: justify;
+                text-shadow: 1px 2px 3px#5e5e5e;
+            }
+            .S{
+                background-color: rgb(51, 126, 224,0.8);
+                padding: 25px;
+                align-content: center;
+                border-radius: 20px;
+            }
+            .b{
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                color: white;
+                background-color: rgb(211, 255, 255);
+                padding: 10px;
+                border-radius: 15px;
+                margin: 25px;  
+            }
+            .s{
+                color: white;
+                background-color: rgb(143, 219, 255);
+                padding: 10px;
+                border-radius: 15px;
+                margin: 50px;
+            }
+            h2{
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-size: 1.5rem;
+                color: black;
+                text-shadow: 2px 3px 4px rgb(22, 22, 22);
+                padding-top: 2.5%;
+                text-align: center;
+            }
+            h4{
+                padding: 10px;
+            }
+            p{
+                color: black;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                text-align: justify;
+            }
+            .card{
+                width: 200px;
+                height: 200px;
+                box-shadow: 10px 10px 20px #bac5ca,-5px -5px 10px #3b3b3b;
+                color: rgb(0, 0, 0);
+                font-size: 25px;
+                text-align: center;
+                border-radius: 20px;
+                margin: 20px;
+                transition: all 0.3s ease;
+                flex: 0 1 auto;
+            }
+            @media (max-width:600px) {
+                .card{
+                    width: 90%;
+                    max-width: 280px;
+                }
+                
+            }
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+                cursor: pointer;
+            }
+            .card:active{
+                transform: scale(0.98);
+            }
+            .card img {
+                width: 130px;
+                height: 130px;
+                object-fit: contain;
+                margin: 0 auto;
+                flex-grow: 1;
+                align-items: center;
+                border-radius: 20px;
+            }
+            .card .logo-placeholder {
+                width: 130px;
+                height: 130px;
+                margin: 0 auto;
+                align-items: center;  
+            }
+            
+        </style>
+    </head>
+    <body>
+        <nav>
+            <ul class="sidebar" id="sidebar">
+                <li onclick="hideSidebar()"><a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></a></li>
+                <li onclick="window.location.href='about.html'"><a>About</a></li>
+                <li onclick="window.location.href='#contactform'"><a>Contact</a></li>
+                <li onclick="window.location.href='app.html'"><a>Apps</a></li>
+                <li onclick="window.location.href='login.html'"><a>Login</a></li>
+                <li onclick="window.location.href='ummah.html'"><a>UMMAH</a></li>
+            </ul>
+            <ul>
+                <li><a>NAMAZ-TIMING</a></li>
+                <li class="hideOnMobile" onclick="window.location.href='index.html'"><a>Home</a></li>
+                <li class="hideOnMobile" onclick="window.location.href='about.html'"><a>About</a></li>
+                <li class="hideOnMobile"><a href="#contactform">Contact</a></li>
+                <li class="hideOnMobile" onclick="window.location.href='app.html'"><a>Apps</a></li>
+                <li class="hideOnMobile" onclick="window.location.href='login.html'"><a>Login</a></li>
+                <li class="hideOnMobile" onclick="window.location.href='ummah.html'"><a>UMMAH</a></li>
+                <li class="menu-button" onclick="showSidebar()"><a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg></a></li>
+            </ul>
+        </nav>
+        <section class="S">
+            <section class="s">
+                <h2>My Apps</h2>
+                <div class="b">
+                    <div class="card">
+                        <h4>comming soon</h4>
+                        <div class="logo-placeholder">
+                            <a href="" target="_blank">
+                                <img src="" alt="No Image">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>comming soon</h4>
+                        <div class="logo-placeholder">
+                            <a href="" target="_blank">
+                                <img src="" alt="No Image">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>comming soon</h4>
+                        <div class="logo-placeholder">
+                            <a href="" target="_blank">
+                                <img src="" alt="No Image">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>comming soon</h4>
+                        <div class="logo-placeholder">
+                            <a href="" target="_blank">
+                                <img src="" alt="No Image">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="s">
+                <h2>BDS(Boycott, Divestment, and Sanctions)</h2>
+                <div class="b">
+                    <div class="card">
+                        <h4>NO THANKS</h4>
+                        <div class="logo-placeholder">
+                            <a href="https://play.google.com/store/apps/details?id=com.bashsoftware.boycott" target="_blank">
+                                <img src="2.png" alt="No Image">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>BOYCAT</h4>
+                        <div class="logo-placeholder">
+                            <a href="https://play.google.com/store/search?q=BOYCAT&c=apps" target="_blank">
+                                <img src="3.png" alt="No Image">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>N T Y B</h4>
+                        <div class="logo-placeholder">
+                            <a href="https://apps.apple.com/us/app/no-thank-you-boycott/id6479675927" target="_blank">
+                                <img src="4.png" alt="No Image">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>comming soon</h4>
+                        <div class="logo-placeholder">
+                            <a href="" target="_blank">
+                                <img src="" alt="No Image">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>comming soon</h4>
+                        <div class="logo-placeholder">
+                            <a href="" target="_blank">
+                                <img src="" alt="No Image">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>comming soon</h4>
+                        <div class="logo-placeholder">
+                            <a href="" target="_blank">
+                                <img src="" alt="No Image">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <div class="margin-bottom">
+            <p><center>&copy;GouseBaig.All Rights Reserved</center></p>
+        </div>
+    </body>
+    <script>
+        function showSidebar(){
+                const sidebar = document.querySelector('.sidebar')
+                sidebar.style.display = 'flex'
+        }
+        function hideSidebar(){
+            const sidebar = document.querySelector('.sidebar')
+            sidebar.style.display = 'none'
+        }
+    </script>
+</html>

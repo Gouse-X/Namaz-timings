@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>NAMAZ TIMINGS </title>
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            html{
+                scroll-behavior: smooth;
+            }
+            body{
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                min-height: 100vh;
+                padding: 20px;
+                background-image:url(1.jpg);
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                background-repeat: no-repeat;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .container{
+                max-width: 100%;
+                margin: 0 auto;
+            }
+            .prayer-card{
+                background: linear-gradient(180deg,rgba(255, 255, 255, 0.76),rgba(163, 163, 163, 0.678));
+                border-radius: 20px;
+                padding: 30px;
+                box-shadow:0 20px 60px rgba(255, 255, 255, 0.219);
+                justify-items: center;
+                margin: 5%;
+            }
+            .back-btn{
+                background:#000000;
+                color:white;
+                padding: 8px 20px;
+                border: 2px solid white;
+                border-radius: 8px;
+                cursor: pointer;
+                margin-bottom: 1%;
+                font-size: 14px;
+                text-shadow: 1px 2px 3px #ffffff;
+            }
+            .back-btn:hover{
+                background: #404040;
+            }
+            h1{
+                color: #ffffff;
+                margin-bottom: 10px;
+                font-size: 2em;
+                text-shadow: 1px 2px 3px #626262;
+            }
+            .city-name{
+                color: #ffffff;
+                margin-bottom: 10px;
+                font-size: 2em;
+                text-shadow: 1px 2px 3px #626262;
+            }
+            .prayer-grid{
+                display:grid;
+                grid-template-columns: repeat(4,1fr);
+                gap: 2%;
+                margin: 30px 0;
+            }
+            .date{
+                color: #333;
+                font-size: 1.1em;
+                background: rgba(255, 255, 255, 0.5);
+                display: inline-block;
+                padding: 5px 15px;
+                border-radius: 20px;
+            }
+            .prayer-item{
+                background: linear-gradient(210deg,#626262 0%,#000000 100%);
+                color: white;
+                text-shadow: 1px 2px 3px #626262;
+                padding: 15px 60px;
+                border:3px solid #f7f7f7;
+                border-radius: 15px;
+                transition: transform 0.3s;
+                text-align: center;
+                width: 100%;
+            }
+            .prayer-item:hover{
+                transform:translateY(-5px);
+            }
+            .prayer-name{
+                font-size:1.2em;
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+            .prayer-time{
+                font-size: 1.3em;
+                font-weight: bold;
+            }
+            .message-box{
+                background: #f8f9fa;
+                padding: 20px;
+                border-radius: 10px;
+                margin-top: 20px;
+                color: #666;
+            }
+            .loading{
+                color:#ffffff;
+                font-size:1.2em;
+                text-shadow: 1px 2px 3px #626262;
+            }
+            footer{
+                text-align: center;
+                color: white;
+                margin-top: 30px;
+                font-size: 1em;
+            }
+            @media(max-width:700px){
+                .prayer-grid{
+                    grid-template-columns:repeat(1,1fr);
+                    padding-bottom: 200px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="nav-placeholder"></div>
+        <div class="container">
+            <div class="prayer-card">
+                <button class="back-btn" onclick="goBack()">← Back to cities</button>
+                <h1>NAMAZ TIMINGS</h1>
+                <div id="prayerInfo">
+                    <div class="loading">Loading prayer times...</div>
+                </div>
+            </div>
+            <footer>
+                May Allah accept our prayers 
+            </footer>
+        </div>
+        <script>
+            
+            
+            let selectedcity='';
+            function goBack(){
+                window.location.href='index.html';
+            }
+            async function loadPrayerTimes(city){
+                const prayerInfo=document.getElementById('prayerInfo');
+                prayerInfo.innerHTML='<div class="loading">Loading prayer times...</div>';
+                try{
+                    const response=await fetch(`/api/namaz/${city}`);
+                    const data=await response.json();
+                    if(data.success){
+                        const timings=data.timings;
+                        prayerInfo.innerHTML=`
+                        <div class="date">📅${data.date}</div>
+                        <div class="prayer-grid">
+                            <div class="prayer-item">
+                                <div class="prayer-name">✨ Tahajud</div>
+                                <div class="prayer-time">${timings.tahajud}</div>
+                            </div>
+                            <div class="prayer-item">
+                                <div class="prayer-name">⭐ Sheri</div>
+                                <div class="prayer-time">${timings.sheri}</div>
+                            </div>
+                            <div class="prayer-item">
+                                <div class="prayer-name">🌙 Fajr</div>
+                                <div class="prayer-time">${timings.fajr}</div>
+                            </div>
+                            <div class="prayer-item">
+                                <div class="prayer-name">🌅 Tulu</div>
+                                <div class="prayer-time">${timings.tulu}</div>
+                            </div>
+                            <div class="prayer-item">
+                                <div class="prayer-name">🌤️ Ishraq</div>
+                                <div class="prayer-time">${timings.ishraq}</div>
+                            </div>
+                            <div class="prayer-item">
+                                <div class="prayer-name">☀️ Chast</div>
+                                <div class="prayer-time">${timings.chast}</div>
+                            </div>
+                            <div class="prayer-item">
+                                <div class="prayer-name">🕌 Dhuhr</div>
+                                <div class="prayer-time">${timings.dhuhr}</div>
+                            </div>
+                            <div class="prayer-item">
+                                <div class="prayer-name">🌤️ Asr</div>
+                                <div class="prayer-time">${timings.asr}</div>
+                            </div>
+                            <div class="prayer-item">
+                                <div class="prayer-name">🌸 Iftar</div>
+                                <div class="prayer-time">${timings.iftar}</div>
+                            </div>
+                            <div class="prayer-item">
+                                <div class="prayer-name">🌅 Maghrib</div>
+                                <div class="prayer-time">${timings.maghrib}</div>
+                            </div>
+                            <div class="prayer-item">
+                                <div class="prayer-name">🌙 Isha</div>
+                                <div class="prayer-time">${timings.isha}</div>
+                            </div>
+                        </div>
+                        <div class="message-box">🤲 May Allah bless you with peace and barakah</div>
+                            `;
+                    }else{
+                        prayerInfo.innerHTML=`
+                        <div class="message-box">⚠️ ${data.message} <br> 
+                            <small>Please check back later or contact admin to add prayer times for this city.</small>
+                        </div>
+                        `;
+                    }
+                }catch(error){
+                    prayerInfo.innerHTML=`
+                    <div class="message-box">⚠️ Error loading prayer times.please try again later.</div>
+                    `;                    
+                }
+            }
+            const urlparams=new URLSearchParams(window.location.search);
+            const city=urlparams.get('city');
+            if(city){
+                    loadPrayerTimes(city);
+                }else{
+                    document.getElementById('prayerInfo').innerHTML='<div class="loading">No city selected.please go back.</div>';
+                }
+        </script>
+    </body>
+</html>

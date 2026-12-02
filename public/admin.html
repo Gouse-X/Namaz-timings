@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Admin Panel - Add Namaz Times</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            html{
+                scroll-behavior: smooth;
+            }
+            body{
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg,#1e3c72 0%,#2a5298 100%);
+                min-height: 100vh;
+                padding: 20px;
+            }
+            .container{
+                max-width: 900px;
+                margin: 0 auto;
+            }
+            .header{
+                text-align: center;
+                color: white;
+                margin-bottom: 30px;
+            }
+            .header h1{
+                font-size: 2.5rem;
+                margin-bottom: 10px;
+            }
+            .card{
+                background-color: white;
+                border-radius: 15px;
+                padding: 30px;
+                margin-bottom: 25px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            }
+            .card h2{
+                color: #1e3c72;
+                margin-bottom: 20px;       
+                border-bottom: 2px solid #2a5298;
+                padding-bottom: 10px;
+            }
+            .form-group{
+                margin-bottom: 15px;
+            }
+            label{
+                display: block;
+                margin-bottom: 5px;
+                color: #555;
+                font-weight: bold;
+            }
+            input,select{
+                width: 100%;
+                padding: 12px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                font-size: 16px;
+            }
+            .time-row{
+                display:grid;
+                grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+                gap:15px;
+                margin-bottom: 20px;
+            }
+            button{
+                background: linear-gradient(135deg,#75a5ff 0%,#ffffff 100%);
+                color: rgb(0, 0, 0);
+                padding: 12px 30px;
+                border-radius: 10px;
+                font-size: 16px;
+                cursor:pointer;
+                width: 20%;
+                transition: transform 0.2s;
+            }
+            button:hover{
+                transform:translateY(-2px);
+            }
+            .delete-btn{
+                background:linear-gradient(135deg,#ff7e7e 0%,#ffffff 100%);
+            }
+            .message{
+                padding: 12px;
+                border-radius: 8px;
+                margin-top: 15px;
+                display: none;
+            }
+            .message.success{
+                background:#d4edda;
+                color:#155724;
+                border:1px solid #c3e6cb;
+            }
+            .message.error{
+                background: #f8d7da;
+                color: #721c24;
+                border: 1px solid #f5c6cb;
+            }
+            .city-badge{
+                display:inline-block;
+                background: #1e3c72;
+                color: white;
+                padding: 5px 12px;
+                border-radius: 20px;
+                margin: 5px;
+                font-size: 14px;
+            }
+            .date-item{
+                display: inline-block;
+                background: #e9ecef;
+                padding: 5px 10px;
+                margin: 5px;
+                border-radius: 5px;
+                font-size: 13px;
+            }
+            .info-box{
+                background: #f8f9fa;
+                padding: 15px;
+                border-radius: 8px;
+                margin-top: 15px;
+            }
+        </style>
+    </head>
+    <body>
+        <div><button onclick="goBack()">← Back to cities</button></div>
+        <div class="container">
+        <div style="text-align: right; color: white; margin: 10px;">⏰Auto Logout<span id="timerDisplay" style="font-weight: bold; color: #ffd700;">05:00</span></div>
+            <div class="header">
+                <h1>NAMAZ TIMING ADMIN PANEL</h1>
+                <p>Add,update or delete prayer times for any city</p>
+            </div>
+            <div class="card">
+                <h2>Add New Prayer Times</h2>
+                <form id="prayer-Form">
+                    <div class="form-group">
+                        <label>City Name *</label>
+                        <input type="text" id="city" placeholder="e.g., Guntur, Hydrabad, Delhi" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date *</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="time-row">
+                        <div class="form-group">
+                            <label>Tahajud</label>
+                            <input type="time" id="tahajud" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Sheri</label>
+                            <input type="time" id="sheri" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Fajr</label>
+                            <input type="time" id="fajr" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tulu</label>
+                            <input type="time" id="tulu" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ishraq</label>
+                            <input type="time" id="ishraq" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Chast</label>
+                            <input type="time" id="chast" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Dhuhr</label>
+                            <input type="time" id="dhuhr" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Asr</label>
+                            <input type="time" id="asr" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Iftar</label>
+                            <input type="time" id="iftar" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Magrib</label>
+                            <input type="time" id="maghrib" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Isha</label>
+                            <input type="time" id="isha" required>
+                        </div>
+                    </div>
+                    <button type="submit">Save Prayer Times</button>
+                    <div id="message" class="message"></div>
+                </form>
+            </div>
+            <div class="card">
+                <h2>Delete Prayer Times</h2>
+                <form id="deleteForm">
+                    <div class="form-group">
+                        <label>Select City</label>
+                        <select id="deleteCity" required>
+                            <option value="">choose a city...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Date</label>
+                        <select id="deleteDate" required>
+                            <option value="">choose a date...</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="delete-btn">Delete Times</button>
+                    <div id="deleteMessage" class="message"></div>
+                </form>
+                <div class="info-box">
+                    <strong>Available Cities:</strong>
+                    <div id="cityList"></div>
+                </div>
+            </div>
+        </div>
+        <script>
+            async function loadCities(){
+                const response=await fetch('/api/cities');
+                const data=await response.json();
+                if(data.success){
+                    const citySelect=document.getElementById('deleteCity');
+                    const cityListDiv=document.getElementById('cityList');
+                    cityListDiv.innerHTML='';
+                    data.cities.forEach(city=>{
+                        citySelect.innerHTML+=`<option value="${city}">${city.toUpperCase()}</option>`;
+                        cityListDiv.innerHTML+=`<span class="city-badge">${city.toUpperCase()}</option>`;
+                    });
+                }
+            }
+            document.getElementById('deleteCity').addEventListener('change',async function(){
+                const city=this.value;
+                if(!city)return;
+                const response=await fetch(`/admin/get-dates/${city}`);
+                const data=await response.json();
+                const dateSelect=document.getElementById('deleteDate');
+                dateSelect.innerHTML=`<option value="">choose a date...</option>`;
+                if(data.success&&data.dates){
+                    data.dates.forEach(date=>{
+                        dateSelect.innerHTML+=`<option value="${date}">${date}</option>`;
+                    });
+                }
+            });
+            document.getElementById('prayer-Form').addEventListener('submit',async function(z){
+                z.preventDefault();
+                const formData={
+                    city:document.getElementById('city').value,
+                    date:document.getElementById('date').value,
+                    tahajud:document.getElementById('tahajud').value,
+                    sheri:document.getElementById('sheri').value,
+                    fajr:document.getElementById('fajr').value,
+                    tulu:document.getElementById('tulu').value,
+                    ishraq:document.getElementById('ishraq').value,
+                    chast:document.getElementById('chast').value,
+                    dhuhr:document.getElementById('dhuhr').value,
+                    asr:document.getElementById('asr').value,
+                    iftar:document.getElementById('iftar').value,
+                    maghrib:document.getElementById('maghrib').value,
+                    isha:document.getElementById('isha').value
+                };
+            const response=await fetch('/admin/add-times',{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify(formData)
+            });
+            const result=await response.json();
+            const messageDiv=document.getElementById('message');
+            if(result.success){
+                messageDiv.className='message success';
+                messageDiv.style.display='block';
+                messageDiv.innerHTML=result.message;
+                this.reset();
+                document.getElementById('date').valueAsDate=new Date();
+                loadCities();
+                setTimeout(()=>{
+                    messageDiv.style.display='none';
+                },3000);
+            }else{
+                messageDiv.className='message error';
+                messageDiv.style.display='block';
+                messageDiv.innerHTML=result.message;
+            }
+            });
+            document.getElementById('deleteForm').addEventListener('submit',async function(z){
+                z.preventDefault();
+                const formData={
+                    city:document.getElementById('deleteCity').value,
+                    date:document.getElementById('deleteDate').value
+                };
+                if(!formData.city||!formData.date){
+                    alert('please select both city and date');
+                    return;
+                }
+                const response=await fetch('/admin/delete-times',{
+                        method:'POST',
+                        headers:{'content-Type':'application/json'},
+                        body:JSON.stringify(formData)
+                });
+                    const result=await response.json();
+                    const messageDiv=document.getElementById('deleteMessage');
+                    if(result.success){
+                        messageDiv.className='message success';
+                        messageDiv.style.display='block';
+                        messageDiv.innerHTML=result.message;
+                        loadCities();
+                        setTimeout(()=>{
+                            messageDiv.style.display='none';
+                        },3000);
+                    }else{
+                        messageDiv.className='message error';
+                        messageDiv.style.display='block';
+                        messageDiv.innerHTML=result.message;
+                    }
+                });
+                document.getElementById('date').valueAsDate=new Date();
+                loadCities();
+                    
+                let logoutTimer;
+                let timeLeft=300;
+
+                async function checkAuth() {
+                    try{
+                        const response=await fetch('/api/check-auth');
+                        const data=await response.json();
+                        if(!data.loggedIn){
+                            window.location.href='login.html';
+                        }
+                    }catch(error){
+                        window.location.href='login.html';
+                    }
+                }
+                function startAutoLogout(){
+                    if(logoutTimer)clearInterval(logoutTimer);
+                    timeLeft=300;
+                    logoutTimer=setInterval(()=>{
+                        timeLeft--;
+                        if(timeLeft<=0){
+                            clearInterval(logoutTimer);
+                            logout();
+                        }else{
+                            const minutes=Math.floor(timeLeft/60);
+                            const seconds=timeLeft % 60;
+                            const timerElement=document.getElementById('timerDisplay');
+                            if(timerElement){
+                                timerElement.textContent=`${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+                            }
+                            if(timeLeft===60){
+                                alert('! warning: You will be automatically logged out in 1 min!');
+                            }
+                        }
+                    },1000);
+                }
+                function resetTimer(){
+                    if(logoutTimer){
+                        clearInterval(logoutTimer);
+                        startAutoLogout();
+                    }
+                }
+                (function preventBackNavigation(){
+                    history.pushState(null,null,location.href);
+                    window.addEventListener('popstate',function(event){
+                        logout();
+                    });
+                })();
+                window.addEventListener('pageshow',function(event){
+                    if(event.persisted){
+                        logout();
+                    }
+                });
+                async function logout() {
+                    if(logoutTimer)clearInterval(logoutTimer);
+                    try{
+                        await fetch('/api/logout');
+                        window.location.href='login.html';
+                    }catch(error){
+                        window.location.href='login.html';
+                }
+            }
+            window.addEventListener('mousemove',resetTimer);
+            window.addEventListener('keypress',resetTimer);
+            window.addEventListener('click',resetTimer);
+            window.addEventListener('scroll',resetTimer);
+            checkAuth();
+            startAutoLogout();
+
+            let selectedcity='';
+            function goBack(){
+                window.location.href='index.html';
+            }
+        </script>
+    </body>
+</html>

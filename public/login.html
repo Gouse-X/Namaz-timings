@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Loging - Namaz Timings</title>
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body{
+               font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+               min-height: 100vh;
+               background: url(1.jpg);
+               background-size: cover;
+               background-position: center;
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               padding: 20px;
+            }
+            .login{
+                background: rgba(255,255,255,0.2);
+                backdrop-filter: blur(10px);
+                border-radius: 25px;
+                padding: 40px;
+                width: 100%;
+                max-width: 400px;
+                text-align: center;
+                border:1px solid rgba(255,255,255,0.3);
+                box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            }
+            .login h2{
+                color: white;
+                margin-bottom: 15px;
+                text-shadow: 1px 2px 3px #626262;
+            }
+            .login input{
+                width: 100%;
+                padding: 12px;
+                margin: 10px 0;
+                border: none;
+                border-radius: 25px;
+                background: rgba(255,255,255,0.8);
+                font-size: 16px;
+                outline: none;
+            }
+            .login input:focus{
+                background: white;
+            }
+            .login button{
+                width: 100%;
+                padding:12px;
+                margin-top: 20px;
+                border: none;
+                border-radius: 25px;
+                background: #1e3c72;
+                color: white;
+                font-size: 16px;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+            .login button:hover{
+                background: #2a5298;
+                transform: scale(1.02);
+            }
+            .login a{
+                display: block;
+                margin-top: 15px;
+                color: white;
+                text-decoration: none;
+                font-size: 14px;
+            }
+            .login a:hover{
+                text-decoration: underline;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="login">
+            <h2>Assalam ALaikum Wa Rahamatullahi Wa Barakata Hu</h2>
+            <h2>🌙 LOGIN</h2>
+            <input type="email" placeholder="Email" id="email" autocomplete="off">
+            <input type="password" placeholder="password" id="password" autocomplete="off">
+            <div class="error" id="errorMsg"></div>
+            <div class="success" id="successMsg"></div>
+            <button onclick="login()">Login ➡</button>
+            <a href="index.html">← Back to Home</a>
+        </div>
+        <script>
+            window.addEventListener('load',function(){
+                document.getElementById('email').value='';
+                document.getElementById('password').value='';
+            });
+            window.addEventListener('pageshow',function(){
+                document.getElementById('email').value='';
+                document.getElementById('password').value='';
+            });
+
+            async function clearExistingSessions() {
+                try{
+                    await fetch('/api/logout');
+                }catch(e){
+                    console.log('session cleared');
+                }
+            }
+            clearExistingSessions();
+
+            async function login() {
+                const email=document.getElementById('email').value;
+                const password=document.getElementById('password').value;
+                const errorMsg=document.getElementById('errorMsg');
+                const successMsg=document.getElementById('successMsg');
+                
+                errorMsg.style.display='none';
+                successMsg.style.display='none';
+
+                if(email===''||password===''){
+                    errorMsg.style.display='block';
+                    errorMsg.innerHTML='! Please fill all fields';
+                    return;
+                }
+
+                try{
+                    const response=await fetch('/api/login',{
+                        method:'POST',
+                        headers:{'Content-Type':'application/json'},
+                        body:JSON.stringify({email,password})
+                    });
+                    const data=await response.json();
+                    console.log('Login response:',data);
+
+                    if(data.success){
+                        successMsg.style.display='block';
+                        successMsg.innerHTML='✅'+ data.message;
+                        setTimeout(()=>{
+                            window.location.href='admin.html';
+                        },1000);
+                    }else{
+                        errorMsg.style.display='block';
+                        errorMsg.innerHTML='❌'+data.message;
+                    }
+                }catch(error){
+                    errorMsg.style.display='block';
+                    errorMsg.innerHTML='❌ server error please try Again.';
+                    console.error('Login error:',error);
+                }
+            }
+        </script>
+    </body>
+</html>
